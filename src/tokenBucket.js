@@ -2,7 +2,7 @@
 //there should be how many times already req made token owned
 //total capacity
 
-export function checkReqIsAllowed(state,now,capacity,refillRate){
+function checkReqIsAllowed(state,now,capacity,refillRate){
     const current=state || { tokens: capacity, last: now };
     //how many times passed 
     const elapsedSec = (now - current.last) / 1000;
@@ -16,4 +16,4 @@ export function checkReqIsAllowed(state,now,capacity,refillRate){
   return { allowed: false, state: { tokens: refilled, last: now }, retryAfterSec };
 }
 
-// module.exports = { checkReqIsAllowed };
+module.exports = { checkReqIsAllowed };
