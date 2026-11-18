@@ -1,7 +1,7 @@
 
-import { checkReqIsAllowed } from '../src/tokenBucket';
-import test from 'node:test';
-import assert from 'node:assert/strict';
+const { checkReqIsAllowed } =require( '../src/tokenBucket');
+const test = require('node:test');
+const assert = require('node:assert/strict');
 
 test('bucket allows 5 requests, rejects the 6th, then refills', () => {
   // No previous state means this is the first request.
