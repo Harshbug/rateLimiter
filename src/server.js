@@ -1,14 +1,33 @@
-// POST /check with body {"key": "client-1"} replies 200 or 429 with the headers we agreed.
-// GET /health replies 200 {"status":"ok"} for now. We add the Redis check tomorrow.
-// Any other path gets 404, and a known path with the wrong method gets 405.
-// A bad key gets 400, and a body over 1 KB gets 413.
-const http=require('http')
+const http = require('node:http');
+const config = require('./config');
+const { consume } = require('./stores/memory');
+const { validateKey } = require('./validate');
+
 const port =3000;
 
-const server=http.createServer((req,res)=>{
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('Hello, World! Your Node.js server is working.');
-})
+const server = http.createServer(async (req, res) => {
+  try {
+    if (req.url === '/health') {
+      if (req.method !== 'GET') return send(res, 405, { error: 'method not allowed' }, { Allow: 'GET' });
+      return send(res, 200, { status: 'ok' });
+    }
+    if (req.url === '/check') {
+      if (req.method !== 'POST') return send(res, 405, { error: 'method not allowed' }, { Allow: 'POST' });{
+        //
+      }
+      return;
+    }
+    return send(res, 404, { error: 'not found' });
+  } catch (err) {
+    console.error(err);
+    send(res, 500, { error: 'internal error' });
+  }
+});
+
+function send(res, status, body, headers = {}) {
+  res.writeHead(status, { 'Content-Type': 'application/json', ...headers });
+  res.end(JSON.stringify(body));
+}
 
 server.listen(port,()=>{
     console.log(`The server is listening at the ${port}`)
