@@ -11,4 +11,5 @@ module.exports = {
   capacity: num('CAPACITY', 10),
   refillPerSec: num('REFILL_PER_SEC', 5),
   ttlSec: num('TTL_SEC', 60),
+  redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
 };
