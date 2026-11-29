@@ -2,17 +2,18 @@
 //there should be how many times already req made token owned
 //total capacity
 
-function checkReqIsAllowed(state,now,capacity,refillRate){
-    const current=state || { tokens: capacity, last: now };
-    //how many times passed 
-    const elapsedSec = (now - current.last) / 1000;
-    //how much refilled from the last time
-    const refilled = Math.min(capacity, current.tokens + elapsedSec * refillRate);
+// Pure token bucket logic: no HTTP, no Redis, no clock. Time is passed in.
+// state = { tokens, last } or undefined for a first-time caller. last is in milliseconds.
+function checkReqIsAllowed(state, now, capacity, refillPerSec, cost = 1) {
+  const current = state || { tokens: capacity, last: now };          // new caller starts with a full bucket
 
-      if (refilled >= 1) {
-    return { allowed: true, state: { tokens: refilled - 1, last: now }, retryAfterSec: 0 };
+  const elapsedSec = Math.max(0, now - current.last) / 1000;         // never negative, even if the clock steps back
+  const refilled = Math.min(capacity, current.tokens + elapsedSec * refillPerSec);   // lazy refill, capped
+
+  if (refilled >= cost) {
+    return { allowed: true, state: { tokens: refilled - cost, last: now }, retryAfterSec: 0 };
   }
-  const retryAfterSec = Math.ceil((1 - refilled) / refillRate);
+  const retryAfterSec = Math.ceil((cost - refilled) / refillPerSec); // round up so the client never returns too early
   return { allowed: false, state: { tokens: refilled, last: now }, retryAfterSec };
 }
 
