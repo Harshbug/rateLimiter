@@ -1,7 +1,5 @@
-
 node_modules
-npm-debug.log
+test
+k6
+nginx
 .git
-.env
-.DS_Store
-coverage
