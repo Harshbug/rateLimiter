@@ -17,10 +17,10 @@ async function consume(key) {
         config.refillPerSec
     );
 
-    // 3. Save the updated state
+    // save the updated state
     store.set(key, result.state);
 
-    // 4. Return the response in the agreed format
+    // return the response in the agreed format
     return {
         allowed: result.allowed,
         remaining: Math.floor(result.state.tokens),
@@ -28,4 +28,4 @@ async function consume(key) {
     };
 }
 
-module.exports={ consume }
+module.exports={consume}
