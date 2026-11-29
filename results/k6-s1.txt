@@ -1,0 +1,57 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6/load-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 1m0s max duration (incl. graceful stop):
+              * s1: 300 iterations shared among 300 VUs (maxDuration: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 300     3285.119028/s
+    checks_succeeded...: 100.00% 300 out of 300
+    checks_failed......: 0.00%   0 out of 300
+
+    ✓ status is 200 or 429
+
+    CUSTOM
+    decisions_allowed..............: 100   1095.039676/s
+    decisions_denied...............: 200   2190.079352/s
+
+    HTTP
+    http_req_duration..............: avg=46.11ms min=4.86ms med=47.32ms p(90)=65.44ms p(95)=70.11ms p(99)=73.03ms max=74.61ms
+      { expected_response:true }...: avg=46.11ms min=4.86ms med=47.32ms p(90)=65.44ms p(95)=70.11ms p(99)=73.03ms max=74.61ms
+    http_req_failed................: 0.00% 0 out of 300
+    http_reqs......................: 300   3285.119028/s
+
+    EXECUTION
+    iteration_duration.............: avg=50.1ms  min=5.11ms med=51.49ms p(90)=70.03ms p(95)=73.4ms  p(99)=76ms    max=79.33ms
+    iterations.....................: 300   3285.119028/s
+
+    NETWORK
+    data_received..................: 94 kB 1.0 MB/s
+    data_sent......................: 46 kB 506 kB/s
+
+
+
+
+running (0m00.1s), 000/300 VUs, 300 complete and 0 interrupted iterations
+s1   ✓ [ 100% ] 300 VUs  00.1s/30s  300/300 shared iters
