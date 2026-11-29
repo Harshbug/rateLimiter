@@ -19,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/Harshbug/rateLimiter/issues"
   },
-  "homepage": "https://github.com/Harshbug/rateLimiter#readme"   
+  "homepage": "https://github.com/Harshbug/rateLimiter#readme",
+  "dependencies": {
+    "ioredis": "^6.1.0"
+  }
 }
